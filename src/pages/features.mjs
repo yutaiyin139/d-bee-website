@@ -50,6 +50,17 @@ ${pageHero({ kicker: 'PRODUCT', crumb: '产品功能', title: '把一餐记清�
       <article class="feature-card reveal" data-delay="3">${icon('database')}<h3>云端同步</h3><p>账号信息与记录数据存储在中国境内、由我们自己部署与运维的数据库中，随账号同步；账号支持注销，流程以产品内隐私政策为准。</p></article>
     </div>
     ${notice({ title: '关于数值', text: '热量与营养数值均为参考估算值，不构成医疗、诊断或营养建议，请自行核对；识别结果可手动修改。', tone: 'soft', iconName: 'info' })}
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    ${sectionHead({ kicker: '我的食物', title: '把常吃的，存成自己的食物库', desc: '「我的食物」已在 Web 版上线，五类内容都能自己管理。' })}
+    <div class="feature-grid">
+      <article class="feature-card reveal">${icon('layers')}<h3>收藏与套餐</h3><p>常吃的食物、常搭配的套餐，存起来下次直接取用。</p></article>
+      <article class="feature-card reveal" data-delay="1">${icon('book')}<h3>自定义与包装食品</h3><p>按自己的需要录入食物，或照包装上的营养标签记录。</p></article>
+      <article class="feature-card reveal" data-delay="2">${icon('camera')}<h3>我的菜肴</h3><p>把自己的菜存进食物库，下次记录更快。</p></article>
+    </div>
     <div class="section-more">${btn({ label: '看看定价与会员', href: 'pricing.html', variant: 'ghost' })}</div>
   </div>
 </section>`,

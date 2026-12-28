@@ -29,7 +29,7 @@ export const PERPETUITY_NOTE = '本服务免费版永久可用，不承诺服务
  *    也不在收款通道未开通时描述「现有购买方式」。统一指向产品内权威条款。
  */
 export const RENEWAL_NOTE =
-  '当前会员暂不售卖，官网与 Web 版均不收款、不创建订单。正式开通后，会员计费方式因购买渠道而异，以产品内购买页与用户协议「六、订阅与自动续费说明」为准。';
+  '官网与网页版不收款、不创建订单。已开通收款的渠道只在产品内展示购买入口，未开通的渠道不出现购买按钮。会员计费方式因购买渠道而异，以产品内购买页与用户协议「六、订阅与自动续费说明」为准。';
 
 /** 逐字引用 PricingSheet.tsx:45-47 */
 export const PRICING_NOTICE =
@@ -45,11 +45,12 @@ export const SITE = {
   subject: '北京迪蜂科技有限公司',
   domain: 'https://d-bee.com.cn',
   productUrl: 'https://d-bee.cn/',
+  downloadUrl: 'https://d-bee.cn/download/',
   icp: '京ICP备2026075565号-1',
   icpQuery: 'https://beian.miit.gov.cn/',
-  // 公安联网备案未下证，POLICE_BEIAN 为空；绝不展示假号
-  policeBeian: '',
-  policeQuery: 'https://beian.mps.gov.cn/',
+  // 2026-12-06 下证。只属于本站 d-bee.com.cn，不能写到 d-bee.cn。
+  policeBeian: '京公网安备11010802051565号',
+  policeQuery: 'https://beian.mps.gov.cn/#/query/webSearch?code=11010802051565',
   email: 'dbeeSupport@163.com',
   legalUpdated: '2026 年 11 月 2 日',
   lang: 'zh-CN',
@@ -104,7 +105,7 @@ export const FOOTER_GROUPS = [
   },
 ];
 
-/** 四端真实状态（🔴 严禁写成「已上架」；Web 是唯一可用入口） */
+/** 四端真实状态（🔴 严禁写成「已上架」；Android 走官方自建分发页，其他移动端仍在内测） */
 export const PLATFORMS = [
   {
     name: 'Web 版',
@@ -126,10 +127,11 @@ export const PLATFORMS = [
   {
     name: 'Android',
     target: '安卓设备',
-    state: 'beta',
-    stateLabel: '内测中',
-    note: '正式包已归档，分发渠道尚未开放。',
-    action: null,
+    state: 'live',
+    stateLabel: '已上线',
+    note: '官方安装包已在 d-bee.cn 开放下载，点击右侧按钮进入下载页。',
+    action: '下载 Android 安装包',
+    href: SITE.downloadUrl,
   },
   {
     name: 'iOS',
@@ -263,10 +265,10 @@ export const QUALIFICATIONS = [
   { name: '域名与 ICP 备案', state: 'done', label: '已下证', note: '本站 京ICP备2026075565号-1（2026-11-06 下证）' },
   { name: '软件著作权', state: 'pending', label: '申请中', note: '登记办理中' },
   { name: '商标', state: 'todo', label: '未提交', note: '材料咨询阶段，尚未提交申请' },
-  { name: 'App 备案', state: 'pending', label: '审核中', note: '管局审核中' },
-  { name: '小程序备案', state: 'pending', label: '审核中', note: '管局审核中' },
+  { name: 'App 备案', state: 'done', label: '已下证', note: '2026-11-18 下证，仅 App 内公示' },
+  { name: '小程序备案', state: 'done', label: '已下证', note: '2026-11-24 下证，仅小程序内公示' },
   { name: '算法备案', state: 'pending', label: '审核中', note: '管局审核中，另有材料需补正' },
-  { name: '公安联网备案', state: 'todo', label: '办理中', note: '尚未下证，下证后再公示' },
+  { name: '公安联网备案', state: 'done', label: '已下证', note: '本站 京公网安备11010802051565号' },
 ];
 
 /** 法务三页权威地址（链接到产品内版本，本站不复制全文，避免双份文本冲突） */

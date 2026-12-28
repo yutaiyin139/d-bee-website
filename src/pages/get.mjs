@@ -7,11 +7,11 @@ export default {
   id: 'get',
   href: 'get.html',
   title: '获取方式',
-  description: '自律蜜蜂 Web 版已在 d-bee.cn 上线，浏览器直接可用；微信小程序、Android 与 iOS 内测中，尚未正式上架。这里如实公示各端状态。',
+  description: '自律蜜蜂 Web 版与 Android 安装包已在 d-bee.cn 上线；微信小程序与 iOS 内测中，尚未正式上架。这里如实公示各端状态。',
   jsonLd: breadcrumbLd({ title: '获取方式' }),
-  cta: { kicker: '唯一的正式入口', title: '打开 Web 版，不用等安装包', text: '浏览器直接用，基础记录永久免费。' },
+  cta: { kicker: '正式入口', title: '打开 Web 版，或下载 Android 安装包', text: '浏览器直接用，基础记录永久免费。' },
   render: () => `
-${pageHero({ kicker: 'GET STARTED', crumb: '获取方式', title: '现在，<em>从这里开始用</em>', desc: '不绕弯子：Web 版是当前唯一正式可用的入口，移动端还在内测。' })}
+${pageHero({ kicker: 'GET STARTED', crumb: '获取方式', title: '现在，<em>从这里开始用</em>', desc: 'Web 版与 Android 安装包已在 d-bee.cn 开放；微信小程序与 iOS 仍在内测。' })}
 
 <section class="section section-tight">
   <div class="wrap">
@@ -22,6 +22,7 @@ ${pageHero({ kicker: 'GET STARTED', crumb: '获取方式', title: '现在，<em>
         <p>无需下载安装，也不用等上架，手机或电脑浏览器打开即可记录。数据与账号在云端同步，换设备继续用。</p>
         <div class="get-actions">
           ${btn({ label: '打开 Web 版', href: SITE.productUrl, external: true, size: 'lg' })}
+          ${btn({ label: '下载 Android 安装包', href: SITE.downloadUrl, external: true, size: 'lg' })}
           ${btn({ label: '先了解功能', href: 'features.html', variant: 'ghost', size: 'lg' })}
         </div>
       </div>
@@ -37,7 +38,7 @@ ${pageHero({ kicker: 'GET STARTED', crumb: '获取方式', title: '现在，<em>
   <div class="wrap">
     ${sectionHead({ kicker: '四端状态', title: '每一端，都照实说', desc: '状态会随进展更新；内测、体验版与内部测试都不等于正式上架。' })}
     ${platformTable({ detailed: true })}
-    ${notice({ title: '关于安装与下载', text: '移动端正式分发渠道尚未开放，本站不提供安装包，也不提供二维码或商店跳转。请勿从非官方渠道获取所谓「安装包」。', tone: 'amber', iconName: 'shield' })}
+    ${notice({ title: '关于安装与下载', text: 'Android 安装包由官方下载页 d-bee.cn/download/ 提供；本站不直接托管安装包，也不提供二维码或商店跳转。请勿从非官方渠道获取所谓「安装包」。', tone: 'amber', iconName: 'shield' })}
   </div>
 </section>
 

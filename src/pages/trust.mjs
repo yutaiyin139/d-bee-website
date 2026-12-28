@@ -55,7 +55,7 @@ ${pageHero({ kicker: 'TRUST & COMPLIANCE', crumb: '隐私与合规', title: '数
   <div class="wrap">
     ${sectionHead({ kicker: '资质公示', title: '办到哪一步，就写到哪一步', desc: '状态如实公示，未下证的项目不会提前写成已完成。' })}
     ${qualificationList()}
-    <p class="section-note">本站备案号 ${esc(SITE.icp)} 已于 2026-11-06 下证，可在 <a href="${esc(SITE.icpQuery)}" target="_blank" rel="noopener noreferrer">工业和信息化部备案管理系统</a> 查询。公安联网备案办理中，下证后另行公示，本站不会展示未下证的编号。</p>
+    <p class="section-note">本站备案号 ${esc(SITE.icp)} 已于 2026-11-06 下证，可在 <a href="${esc(SITE.icpQuery)}" target="_blank" rel="noopener noreferrer">工业和信息化部备案管理系统</a> 查询。公安联网备案号 <a href="${esc(SITE.policeQuery)}" target="_blank" rel="noopener noreferrer">${esc(SITE.policeBeian)}</a> 可在全国互联网安全管理服务平台查询。</p>
   </div>
 </section>
 

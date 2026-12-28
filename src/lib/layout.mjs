@@ -120,9 +120,9 @@ function footerGroups() {
 }
 
 function footer() {
-  // 公安备案未下证前不渲染任何编号，只保留办理说明，避免展示假号
+  // 号只在已下证时渲染。空字符串不输出任何公安编号。
   const police = SITE.policeBeian
-    ? `<a href="${SITE.policeQuery}" target="_blank" rel="noopener noreferrer">${esc(SITE.policeBeian)}</a> · `
+    ? `<a class="police-beian" href="${esc(SITE.policeQuery)}" target="_blank" rel="noopener noreferrer"><svg class="police-mark" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.2 2.2 3.2v4.3c0 3.2 2.4 5.6 5.8 6.3 3.4-.7 5.8-3.1 5.8-6.3V3.2L8 1.2Z"/></svg>${esc(SITE.policeBeian)}</a><span aria-hidden="true"> · </span>`
     : '';
   return `<footer class="site-footer">
   <div class="wrap">

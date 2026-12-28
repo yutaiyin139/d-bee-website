@@ -518,6 +518,8 @@ img.bee-logo { display: block; object-fit: contain; flex: none; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--text-3); }
 .footer-compliance a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
 .footer-compliance a:hover { color: var(--accent-deep); }
+.police-beian { display: inline-flex; align-items: center; gap: 4px; }
+.police-mark { flex: none; }
 
 .toast {
   position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 200;

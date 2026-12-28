@@ -24,6 +24,8 @@ const SITE_SOURCE = join(SRC, 'data/site.mjs');
 const SUBJECT = '北京迪蜂科技有限公司';
 const ICP = '京ICP备2026075565号-1';
 const ICP_QUERY = 'https://beian.miit.gov.cn/';
+const POLICE = '京公网安备11010802051565号';
+const POLICE_QUERY = 'https://beian.mps.gov.cn/#/query/webSearch?code=11010802051565';
 const OTHER_ICP = '京ICP备2026075565号-2'; // 属于 d-bee.cn，本站绝不可出现
 const PRODUCT_URL = 'https://d-bee.cn/';
 const NAV_IDS = ['home', 'features', 'pricing', 'get', 'help', 'about'];
@@ -67,7 +69,7 @@ const UNIFIED_PRICE_TEXT = '本页价格为统一定价，对所有用户一致�
 const PERPETUITY_TEXT = '本服务免费版永久可用，不承诺服务不中断、无差错。';
 /** legal.ts「六、订阅与自动续费说明」分渠道口径 */
 const RENEWAL_KEY = '会员计费方式因购买渠道而异';
-const RENEWAL_REQUIRED = [RENEWAL_KEY, '六、订阅与自动续费说明', '暂不售卖'];
+const RENEWAL_REQUIRED = [RENEWAL_KEY, '六、订阅与自动续费说明', '不创建订单'];
 const RENEWAL_PAGES = ['index.html', 'pricing.html', 'help.html', 'legal.html'];
 
 /* ==================== 禁用表述 ==================== */
@@ -199,6 +201,16 @@ const RULES = [
     id: 'icp-link',
     desc: `备案号须可点击指向 ${ICP_QUERY}`,
     test: perFile((t) => (t.includes(ICP_QUERY) ? [] : [hit('缺少工信部备案查询链接', ICP_QUERY)])),
+  },
+  {
+    id: 'police-number',
+    desc: `每页页脚必须含本站公安备案号「${POLICE}」`,
+    test: perFile((t) => (t.includes(POLICE) ? [] : [hit('缺少本站公安联网备案号', POLICE)])),
+  },
+  {
+    id: 'police-link',
+    desc: `公安备案号须可点击指向 ${POLICE_QUERY}`,
+    test: perFile((t) => (t.includes(POLICE_QUERY) ? [] : [hit('缺少公安备案查询链接', POLICE_QUERY)])),
   },
   {
     id: 'icp-no-cross',
@@ -379,7 +391,7 @@ const RULES = [
   },
   {
     id: 'pricing-truth',
-    desc: '定价页须含三档真源价格、三个商品 ID 与「暂不售卖」',
+    desc: '定价页须含三档真源价格、三个商品 ID 与网页不收款声明',
     test: (files) => {
       const p = files.find(([n]) => n === 'pricing.html');
       if (!p) return ['    缺少 pricing.html'];
@@ -387,7 +399,7 @@ const RULES = [
       const missing = [];
       for (const price of ['¥18', '¥128', '¥298']) if (!t.includes(price)) missing.push(price);
       for (const id of PLAN_IDS) if (!t.includes(id)) missing.push(id);
-      if (!t.includes('暂不售卖')) missing.push('暂不售卖');
+      if (!t.includes('不创建订单')) missing.push('不创建订单');
       return missing.length ? [`    pricing.html  缺 [${missing.join(', ')}]`] : [];
     },
   },
@@ -444,7 +456,7 @@ const NAV_HREFS = {
 };
 
 const COMPLIANT_RENEWAL_NOTE =
-  '当前会员暂不售卖，官网与 Web 版均不收款、不创建订单。正式开通后，' + RENEWAL_KEY +
+  '官网与网页版不收款、不创建订单。已开通收款的渠道只在产品内展示购买入口，未开通的渠道不出现购买按钮。' + RENEWAL_KEY +
   '，以产品内购买页与用户协议「六、订阅与自动续费说明」为准。';
 
 /** 合规单页基线：满足所有 per-file 规则 */
@@ -461,7 +473,7 @@ function basePage(extra = '') {
 <header><img class="bee-logo" src="assets/img/icon-512.png" alt="">
 <nav>${nav}</nav><a class="btn btn-primary btn-sm" href="${PRODUCT_URL}">打开 Web 版</a></header>
 <main id="main"><h1>x</h1><p>${PERPETUITY_TEXT}${COMPLIANT_RENEWAL_NOTE}</p>${extra}</main>
-<footer><p>${SUBJECT}</p><a href="${ICP_QUERY}">${ICP}</a></footer></body></html>`;
+<footer><p>${SUBJECT}</p><a href="${ICP_QUERY}">${ICP}</a><a href="${POLICE_QUERY}">${POLICE}</a></footer></body></html>`;
 }
 
 const COMPLIANT_SITE_SOURCE = `export const SITE = {
@@ -486,7 +498,7 @@ const SELF_PAGES = [
   'help.html', 'about.html', 'legal.html', 'roadmap.html', '404.html',
 ];
 function selftestFiles() {
-  const pricingExtra = `<div>${PLAN_IDS.map((id) => `data-plan-id="${id}"`).join(' ')} ${SOURCE_PLAN_NAMES.join(' ')} ${SOURCE_PRICE_TAGS.join(' ')} ${PRICING_SHEET_NOTICE} ${UNIFIED_PRICE_TEXT} 暂不售卖</div>`;
+  const pricingExtra = `<div>${PLAN_IDS.map((id) => `data-plan-id="${id}"`).join(' ')} ${SOURCE_PLAN_NAMES.join(' ')} ${SOURCE_PRICE_TAGS.join(' ')} ${PRICING_SHEET_NOTICE} ${UNIFIED_PRICE_TEXT} 不创建订单</div>`;
   const pages = SELF_PAGES.map((name) => {
     let extra = '';
     if (name === 'pricing.html') extra = pricingExtra;
@@ -511,6 +523,8 @@ const RED_CASES = {
   subject: (f) => f.map(([n, t]) => [n, n === 'index.html' ? t.replace(SUBJECT, '某某公司') : t]),
   'icp-number': (f) => f.map(([n, t]) => [n, n === 'index.html' ? t.replace(ICP, '备案号待补') : t]),
   'icp-link': (f) => f.map(([n, t]) => [n, n === 'index.html' ? t.replace(ICP_QUERY, 'https://example.com/') : t]),
+  'police-number': (f) => f.map(([n, t]) => [n, n === 'index.html' ? t.replace(POLICE, '备案号待补') : t]),
+  'police-link': (f) => f.map(([n, t]) => [n, n === 'index.html' ? t.replace(POLICE_QUERY, 'https://example.com/police') : t]),
   'icp-no-cross': (f) => f.map(([n, t]) => [n, n === 'index.html' ? t + OTHER_ICP : t]),
   'no-banned': (f) => f.map(([n, t]) => [n, n === 'index.html' ? t + '全平台已上架' : t]),
   'no-autorenew-claim': (f) => f.map(([n, t]) => [n, n === 'index.html' ? t + '订阅制，支持自动续费' : t]),
