@@ -65,7 +65,7 @@ ${pageHero({ kicker: 'ABOUT', crumb: '关于我们', title: '把一件小事，<
       <a class="contact-card" href="legal.html">${icon('shield')}<div><b>法务与协议</b><span>隐私政策 / 用户协议 / 免责声明</span></div>${icon('arrow', 'ico-sm')}</a>
       <a class="contact-card" href="${esc(SITE.productUrl)}" target="_blank" rel="noopener noreferrer">${icon('external')}<div><b>打开 Web 版</b><span>${esc(SITE.productUrl.replace('https://', ''))}</span></div>${icon('arrow', 'ico-sm')}</a>
     </div>
-    ${notice({ title: '谨防非官方渠道', text: '移动端尚未正式上架，本站不提供安装包或二维码。任何声称「已可下载」的第三方页面都与我们无关。', tone: 'amber', iconName: 'shield' })}
+    ${notice({ title: '谨防非官方渠道', text: 'Android 官方安装包仅由 d-bee.cn/download/ 提供，本站不直接托管安装包或二维码；微信小程序与 iOS 尚未上架。请勿从第三方渠道获取所谓「安装包」。', tone: 'amber', iconName: 'shield' })}
   </div>
 </section>`,
 };

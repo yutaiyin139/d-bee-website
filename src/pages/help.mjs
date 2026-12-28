@@ -40,7 +40,7 @@ ${pageHero({ kicker: 'HELP CENTER', crumb: '帮助中心', title: '关于自律�
         <p>更新日期：${esc(SITE.legalUpdated)}。</p>
       </article>
     </div>
-    ${notice({ title: '关于时间', text: '移动端上架与会员开售都没有可承诺的日期；有确切进展会在本站「上线进展」页更新，请勿相信非官方渠道的「已开放下载」说法。', tone: 'soft', iconName: 'clock' })}
+    ${notice({ title: '关于时间', text: '微信小程序与 iOS 上架、会员开售均无可承诺日期；有确切进展会在本站「上线进展」页更新。Android 安装包请只从 d-bee.cn/download/ 获取。', tone: 'soft', iconName: 'clock' })}
   </div>
 </section>`,
 };

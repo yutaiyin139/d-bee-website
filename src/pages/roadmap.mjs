@@ -7,7 +7,7 @@ export default {
   id: 'roadmap',
   href: 'roadmap.html',
   title: '上线进展',
-  description: '自律蜜蜂四端上线进展如实公示：Web 已上线，移动端内测中，资质与备案审核中，会员收款未开通。不承诺具体日期。',
+  description: '自律蜜蜂四端上线进展如实公示：Web 与 Android 安装包已上线，微信小程序与 iOS 内测中，会员收款未开通。不承诺具体日期。',
   jsonLd: breadcrumbLd({ title: '上线进展' }),
   cta: { kicker: '不用等', title: 'Web 版已经可以用了', text: '浏览器打开 d-bee.cn 即可开始记录。' },
   render: () => `

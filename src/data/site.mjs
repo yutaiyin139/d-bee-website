@@ -112,7 +112,7 @@ export const PLATFORMS = [
     target: 'd-bee.cn',
     state: 'live',
     stateLabel: '已上线',
-    note: '浏览器直接打开，无需安装；当前唯一的正式可用入口。',
+    note: '浏览器直接打开，无需安装；也可在 d-bee.cn 下载 Android 安装包。',
     action: '打开 Web 版',
     href: SITE.productUrl,
   },

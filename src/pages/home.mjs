@@ -34,7 +34,7 @@ export default {
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="hero-badge reveal"><span class="dot" aria-hidden="true"></span>Web 版已上线 · 移动端内测中</span>
+      <span class="hero-badge reveal"><span class="dot" aria-hidden="true"></span>Web 版与 Android 已上线 · 小程序与 iOS 内测中</span>
       <h1 class="reveal" data-delay="1">让每一口<br><em>都吃得明白</em></h1>
       <p class="hero-sub reveal" data-delay="2">${esc(SITE.heroLead)}<br>自律蜜蜂（D-Bee）用 AI 辅助记录饮食、饮水、体重与运动，把模糊的「大概吃了点什么」变成看得见的趋势。</p>
       <div class="hero-ctas reveal" data-delay="3">
@@ -90,7 +90,7 @@ ${promisesGrid()}
 
 <section class="section">
   <div class="wrap">
-    ${sectionHead({ kicker: '现在在哪里能用', title: '四端状态，如实公示', desc: 'Web 版是当下唯一的正式可用入口；其余端内测中，敬请期待。' })}
+    ${sectionHead({ kicker: '现在在哪里能用', title: '四端状态，如实公示', desc: 'Web 版与 Android 安装包已在 d-bee.cn 开放；微信小程序与 iOS 内测中，敬请期待。' })}
     ${platformTable()}
     <div class="section-more"><a class="text-link" href="get.html">查看获取方式与内测说明 ${icon('arrow', 'ico-sm')}</a></div>
   </div>

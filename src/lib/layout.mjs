@@ -107,7 +107,7 @@ function header(page) {
   <nav class="mobile-nav" aria-label="移动端导航">${navLinks(page, true)}</nav>
   <div class="mobile-menu-foot">
     <a class="btn btn-primary btn-lg" href="${SITE.productUrl}" target="_blank" rel="noopener noreferrer" tabindex="-1">打开 Web 版 →</a>
-    <p>Web 版已上线 · 移动端内测中</p>
+    <p>Web 版与 Android 已上线 · 小程序与 iOS 内测中</p>
   </div>
 </div>`;
 }
